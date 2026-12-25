@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<title>لوحة تحكم سمان الحارة</title>
+<style>
+:root{--g:#059669;--gd:#065f46;--bg:#f4f8f6;--card:#fff;--line:#e3ebe7;--ink:#10231c;--mut:#6b7f77;--red:#e11d48}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f0d;--card:#121917;--line:#1f2a26;--ink:#eef5f2;--mut:#93a8a0}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:90px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(145deg,#065f46,#0d9467);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:20;box-shadow:0 10px 24px -12px rgba(6,95,70,.6)}
+header h1{margin:0;font-size:17px;font-weight:900}header p{margin:2px 0 0;font-size:12px;opacity:.85}
+.hbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:800;font-size:13px;padding:10px 14px}
+.hb{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.pri{background:var(--g);color:#fff}.sec{background:var(--line);color:var(--ink)}.dng{background:#fee2e2;color:var(--red)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:16px;margin:14px 0}
+.tabs button{background:none;color:var(--mut);padding:11px}.tabs button.on{background:var(--g);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:12px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+input,select,textarea{font-family:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus{outline:2px solid rgba(5,150,105,.4);border-color:var(--g)}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#d1fae5;flex:none}
+.info{flex:1;min-width:0}.info b{display:block;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info small{color:var(--mut);font-size:11px}
+.price{width:84px;padding:8px;text-align:center;font-weight:800;color:var(--g)}
+.ib{width:40px;height:40px;padding:0;font-size:16px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:14px}
+label{display:block;font-size:12px;font-weight:800;margin:10px 0 4px;color:var(--mut)}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);box-shadow:0 12px 28px -8px rgba(5,150,105,.7);padding:14px 22px;border-radius:99px;font-size:14px;z-index:15}
+.modal{position:fixed;inset:0;background:rgba(2,10,7,.65);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 4px;font-size:16px}
+.prev{width:100%;height:150px;border-radius:14px;object-fit:cover;background:#d1fae5;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:13px}.chk input{width:20px;height:20px}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;z-index:99;transition:transform .3s}
+#toast.on{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;font-size:13px}
+.help{font-size:12px;color:var(--mut);line-height:1.9}.help b{color:var(--ink)}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;border-radius:99px;font-size:11px;font-weight:800;padding:2px 10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>🛠️ لوحة تحكم سمان الحارة</h1>
+    <p>عدّل المنتجات والأسعار والصور ثم صدّر الملف <span id="dirty" class="badge" style="display:none">تغييرات غير مُصدَّرة</span></p>
+    <div class="hbtns">
+      <button class="hb" onclick="openExport()">📤 تصدير JSON</button>
+      <button class="hb" onclick="openImport()">📥 استيراد</button>
+      <button class="hb" onclick="openHelp()">❓ كيف أنشر؟</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs"><button id="tp" class="on" onclick="setTab('p')">🛒 المنتجات</button><button id="tr" onclick="setTab('r')">🍽️ المطاعم</button></div>
+  <div id="chips" class="chips"></div>
+  <div id="rinfo"></div>
+  <input id="q" type="search" placeholder="🔎 ابحث بالاسم..." oninput="render()" style="margin-bottom:12px">
+  <div id="list"></div>
+</div>
+<button class="pri fab" onclick="openForm(-1)">＋ إضافة منتج جديد</button>
+
+<!-- نموذج المنتج -->
+<div id="mForm" class="modal"><div class="sheet">
+  <h2 id="fTitle">منتج جديد</h2>
+  <label>اسم المنتج *</label><input id="fName" placeholder="مثال: جبنة حلوم (500غ)">
+  <div class="two"><div><label>السعر (TL) *</label><input id="fPrice" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></div>
+  <div id="fWeightBox"><label>نوع البيع</label><select id="fWeight"><option value="0">بالقطعة</option><option value="1">بالكيلو (يختار الوزن)</option></select></div></div>
+  <label>رابط الصورة</label><input id="fImg" type="url" placeholder="https://..." oninput="prevImg()">
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="sec" style="flex:1" onclick="$('file').click()">📷 رفع من الجوال</button><button class="sec" onclick="$('fImg').value='';prevImg()">مسح</button></div>
+  <input id="file" type="file" accept="image/*" style="display:none" onchange="pickFile(this)">
+  <img id="fPrev" class="prev" alt="">
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="pri" style="flex:2" onclick="saveForm()">حفظ</button><button class="sec" style="flex:1" onclick="closeM('mForm')">إلغاء</button></div>
+</div></div>
+
+<!-- تصدير -->
+<div id="mExport" class="modal"><div class="sheet">
+  <h2>📤 ملف البيانات الجاهز</h2><p class="help">انسخ المحتوى والصقه في ملف <b>products.json</b> على الاستضافة.</p>
+  <textarea id="out" rows="9" readonly style="font-size:12px;direction:ltr"></textarea>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="pri" style="flex:2" onclick="copyOut()">📋 نسخ</button><button class="sec" style="flex:1" onclick="downloadOut()">⬇️ تنزيل</button><button class="sec" onclick="closeM('mExport')">إغلاق</button></div>
+</div></div>
+
+<!-- استيراد -->
+<div id="mImport" class="modal"><div class="sheet">
+  <h2>📥 استيراد بيانات</h2><p class="help">الصق محتوى products.json السابق لمتابعة التعديل عليه، أو أعد ضبط البيانات الأصلية.</p>
+  <textarea id="inp" rows="8" placeholder='{"productsData":{...}}' style="font-size:12px;direction:ltr"></textarea>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="pri" style="flex:2" onclick="doImport()">استيراد</button><button class="dng" onclick="resetAll()">↺ الأصل</button><button class="sec" onclick="closeM('mImport')">إغلاق</button></div>
+</div></div>
+
+<!-- مساعدة -->
+<div id="mHelp" class="modal"><div class="sheet">
+  <h2>❓ كيف تظهر تعديلاتي في التطبيق؟</h2>
+  <div class="help">
+    <b>1.</b> عدّل المنتجات هنا (تُحفظ تلقائياً على جهازك كمسودة).<br>
+    <b>2.</b> اضغط «تصدير JSON» ثم «نسخ».<br>
+    <b>3.</b> الصق النص في ملف <b>products.json</b> على استضافتك المجانية (مثل GitHub Pages) واحفظ.<br>
+    <b>4.</b> ضع رابط الملف مرة واحدة في متغير <b>DATA_URL</b> داخل التطبيق.<br>
+    بعدها كل تعديل جديد: تصدير ثم لصق في الملف فقط، ولا تلمس التطبيق.<br><br>
+    <b>تنبيه:</b> الملف يستبدل كل البيانات، فتأكد أن كل منتجاتك موجودة هنا قبل التصدير. وإن رفعت صوراً من الجوال فهي تُضغط تلقائياً لكن تكبّر الملف، والأفضل روابط صور.
+  </div>
+  <button class="sec" style="width:100%;margin-top:14px" onclick="closeM('mHelp')">فهمت</button>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+const INITIAL={"productsData":{"سوبرماركت":[{"id":"s1","name":"أرز كبسة فاخر (1 كغ)","price":12,"image":"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80","category":"سوبرماركت"},{"id":"s2","name":"زيت زيتون أصلي (1 ليتر)","price":25,"image":"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&auto=format&fit=crop&q=80","category":"سوبرماركت"},{"id":"s3","name":"سكر ناعم (1 كغ)","price":6,"image":"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500&auto=format&fit=crop&q=80","category":"سوبرماركت"},{"id":"s4","name":"حليب كامل الدسم","price":4.5,"image":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&auto=format&fit=crop&q=80","category":"سوبرماركت"}],"خضار وفواكه":[{"id":"v1","name":"تفاح أحمر بلدي","price":8,"image":"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&auto=format&fit=crop&q=80","category":"خضار وفواكه","isWeight":true},{"id":"v2","name":"موز فاخر","price":10,"image":"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&auto=format&fit=crop&q=80","category":"خضار وفواكه","isWeight":true},{"id":"v3","name":"طماطم طازجة","price":5,"image":"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=500&auto=format&fit=crop&q=80","category":"خضار وفواكه","isWeight":true},{"id":"v4","name":"خيار بلدي","price":4,"image":"https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=500&auto=format&fit=crop&q=80","category":"خضار وفواكه","isWeight":true}],"مخابز":[{"id":"b1","name":"ربطة خبز سياحي","price":2.5,"image":"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&auto=format&fit=crop&q=80","category":"مخابز"},{"id":"b2","name":"كرواسون بالشوكولاتة","price":3.5,"image":"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&auto=format&fit=crop&q=80","category":"مخابز"},{"id":"b3","name":"كعك بالسمسم (500غ)","price":7,"image":"https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500&auto=format&fit=crop&q=80","category":"مخابز"}],"صيدلية":[{"id":"p1","name":"بانادول اكسترا","price":5,"image":"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80","category":"صيدلية"},{"id":"p2","name":"فيتامين سي فوار","price":8,"image":"https://images.unsplash.com/photo-1576602976047-174e57a47881?w=500&auto=format&fit=crop&q=80","category":"صيدلية"},{"id":"p3","name":"معجون أسنان عناية","price":6.5,"image":"https://images.unsplash.com/photo-1559598467-f8b76c8155d0?w=500&auto=format&fit=crop&q=80","category":"صيدلية"}],"محمصة موالح":[{"id":"nuts1","name":"مكسرات مشكلة فاخرة (500غ)","price":30,"image":"https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500&auto=format&fit=crop&q=80","category":"محمصة موالح"},{"id":"nuts2","name":"بذر تسالي مالح (250غ)","price":10,"image":"https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=500&auto=format&fit=crop&q=80","category":"محمصة موالح"}],"حلويات":[{"id":"sweets1","name":"شوكولاتة مشكلة فاخرة","price":45,"image":"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500&auto=format&fit=crop&q=80","category":"حلويات"},{"id":"sweets2","name":"كعك بالعجوة والسمسم","price":20,"image":"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format&fit=crop&q=80","category":"حلويات"}],"أدوات منزلية":[{"id":"home1","name":"طقم طناجر استيل فاخر","price":150,"image":"https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80","category":"أدوات منزلية"},{"id":"home2","name":"مجموعة ملاعق وشوك (24 قطعة)","price":60,"image":"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80","category":"أدوات منزلية"}],"مكياج":[{"id":"makeup1","name":"أحمر شفاه مات ثابت","price":35,"image":"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&auto=format&fit=crop&q=80","category":"مكياج"},{"id":"makeup2","name":"ماسكارا لتكثيف الرموش","price":40,"image":"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&auto=format&fit=crop&q=80","category":"مكياج"}],"العاب":[{"id":"toys1","name":"سيارة تحكم عن بعد سباق","price":120,"image":"https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=500&auto=format&fit=crop&q=80","category":"العاب"},{"id":"toys2","name":"مكعبات بناء تعليمية للأطفال","price":75,"image":"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500&auto=format&fit=crop&q=80","category":"العاب"}],"البسة":[{"id":"clothes1","name":"تيشيرت قطني عصري","price":85,"image":"https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80","category":"البسة"},{"id":"clothes2","name":"بنطلون رياضي مريح","price":110,"image":"https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500&auto=format&fit=crop&q=80","category":"البسة"}]},"restaurantsData":{"r1":{"id":"r1","name":"مطعم الشام الشريف","cuisine":"مشويات، مأكولات شامية، وجبات سريعة","rating":"4.9","reviews":"(620+)","deliveryTime":"15-25 دقيقة","logo":"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=80","menu":[{"id":"p1_1","name":"وجبة عربي دجاج سوبر","price":36,"image":"https://images.unsplash.com/photo-1561651823-34feb02250e4?w=500&auto=format&fit=crop&q=80"},{"id":"p1_2","name":"ساندويش شاورما دجاج إكسترا","price":22,"image":"https://images.unsplash.com/photo-1529007196873-afc15ae4a2eb?w=500&auto=format&fit=crop&q=80"},{"id":"p1_3","name":"مشويات مشكلة (كيلو)","price":180,"image":"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=80"}]},"r2":{"id":"r2","name":"بيتزا البركة","cuisine":"بيتزا إيطالية، معجنات، غربي","rating":"4.8","reviews":"(480+)","deliveryTime":"20-30 دقيقة","logo":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&auto=format&fit=crop&q=80","menu":[{"id":"p2_1","name":"بيتزا ببروني فاخرة","price":50,"image":"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&auto=format&fit=crop&q=80"},{"id":"p2_2","name":"بيتزا مارغريتا إيطالية","price":40,"image":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&auto=format&fit=crop&q=80"},{"id":"p2_3","name":"فطيرة جبنة قشقوان","price":30,"image":"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=80"}]}},"sections":[{"e":"🔥","i":"fa-fire","t":"عروض حصرية اليوم","s":"خصومات واستثناءات رائعة!","c":"rose","items":[["p1_1","مطعم الشام الشريف","خصم 20%"],["p2_1","بيتزا البركة","خصم 15%"]]},{"e":"🥜","i":"fa-cookie-bite","t":"محمصة موالح","s":"مكسرات وتسالي طازجة ومحمصة يومياً","c":"amber","cat":"محمصة موالح","items":["nuts1","nuts2"]},{"e":"🍬","i":"fa-cake-candles","t":"حلويات","s":"أشهى الحلويات والسكاكر الفاخرة","c":"pink","cat":"حلويات","items":["sweets1","sweets2"]},{"e":"🏠","i":"fa-kitchen-set","t":"أدوات منزلية","s":"أحدث المستلزمات والأدوات المنزلية","c":"blue","cat":"أدوات منزلية","items":["home1","home2"]},{"e":"💄","i":"fa-wand-magic-sparkles","t":"مكياج","s":"أفضل مستحضرات التجميل والعناية الشخصية","c":"rose","cat":"مكياج","items":["makeup1","makeup2"]},{"e":"🧸","i":"fa-puzzle-piece","t":"الألعاب","s":"ألعاب أطفال ممتعة ومسلية","c":"amber","cat":"العاب","items":["toys1","toys2"]},{"e":"👕","i":"fa-shirt","t":"ألبسة","s":"تشكيلة ملابس عصرية ومريحة","c":"indigo","cat":"البسة","items":["clothes1","clothes2"]}]};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=localStorage,KEY='sh_admin_draft';
+let D;try{D=JSON.parse(LS.getItem(KEY))}catch(e){}
+if(!D||!D.productsData||!D.restaurantsData)D=JSON.parse(JSON.stringify(INITIAL));
+if(!D.sections)D.sections=[];
+let tab='p',cat=Object.keys(D.productsData)[0],rid=Object.keys(D.restaurantsData)[0],editIdx=-1,dirty=false;
+
+const items=()=>tab==='p'?(D.productsData[cat]||[]):((D.restaurantsData[rid]||{}).menu||[]);
+function persist(){try{LS.setItem(KEY,JSON.stringify(D))}catch(e){toast('⚠️ مساحة التخزين ممتلئة (صور كبيرة)')}dirty=true;$('dirty').style.display='inline-block'}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function openM(id){$(id).classList.add('on')}function closeM(id){$(id).classList.remove('on')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+
+function setTab(t){tab=t;$('tp').classList.toggle('on',t==='p');$('tr').classList.toggle('on',t==='r');$('q').value='';render()}
+function setCat(c){cat=c;render()}function setRid(r){rid=r;render()}
+
+function render(){
+  const keys=tab==='p'?Object.keys(D.productsData):Object.keys(D.restaurantsData);
+  const cur=tab==='p'?cat:rid;
+  $('chips').innerHTML=keys.map(k=>`<button class="chip ${k===cur?'on':''}" onclick="${tab==='p'?'setCat':'setRid'}('${esc(k)}')">${esc(tab==='p'?k:D.restaurantsData[k].name)}</button>`).join('');
+  $('rinfo').innerHTML=tab==='r'&&D.restaurantsData[rid]?restInfo(D.restaurantsData[rid]):'';
+  const q=$('q').value.trim().toLowerCase();
+  const all=items();
+  const view=all.map((p,i)=>({p,i})).filter(x=>x.p.name.toLowerCase().includes(q));
+  $('list').innerHTML=view.length?view.map(({p,i})=>`<div class="row"><img src="${esc(p.image)}" alt="" onerror="this.style.visibility='hidden'"><div class="info"><b>${esc(p.name)}</b><small>${p.isWeight?'بالكيلو':'بالقطعة'}</small></div><input class="price" type="number" inputmode="decimal" step="0.5" value="${p.price}" onchange="setPrice(${i},this.value)" aria-label="السعر"><button class="ib" onclick="openForm(${i})" aria-label="تعديل">✏️</button><button class="ib" onclick="delItem(${i})" aria-label="حذف">🗑️</button></div>`).join(''):`<div class="empty">${all.length?'لا نتائج مطابقة':'لا توجد منتجات هنا بعد.<br>اضغط «إضافة منتج جديد».'}</div>`;
+  document.querySelector('.fab').textContent=tab==='p'?'＋ إضافة منتج جديد':'＋ إضافة وجبة جديدة';
+}
+function restInfo(r){return `<div class="card"><h3>🏪 بيانات المطعم</h3><label>الاسم</label><input value="${esc(r.name)}" onchange="setR('name',this.value)"><label>التصنيف</label><input value="${esc(r.cuisine)}" onchange="setR('cuisine',this.value)"><div class="two"><div><label>وقت التوصيل</label><input value="${esc(r.deliveryTime)}" onchange="setR('deliveryTime',this.value)"></div><div><label>التقييم</label><input value="${esc(r.rating)}" onchange="setR('rating',this.value)"></div></div><label>رابط الشعار</label><input type="url" value="${esc(r.logo)}" onchange="setR('logo',this.value)"></div>`}
+function setR(k,v){D.restaurantsData[rid][k]=v.trim();persist();if(k==='name')render();toast('تم الحفظ ✅')}
+function setPrice(i,v){const n=parseFloat(v);if(isNaN(n)||n<0){toast('سعر غير صالح');render();return}items()[i].price=n;persist();toast('تم تحديث السعر ✅')}
+
+function openForm(i){
+  editIdx=i;const p=i>-1?items()[i]:{name:'',price:'',image:'',isWeight:false};
+  $('fTitle').textContent=i>-1?'تعديل: '+p.name:(tab==='p'?'منتج جديد':'وجبة جديدة');
+  $('fName').value=p.name;$('fPrice').value=p.price;$('fImg').value=p.image&&p.image.startsWith('data:')?'':(p.image||'');
+  $('fImg').dataset.data=p.image&&p.image.startsWith('data:')?p.image:'';
+  $('fWeight').value=p.isWeight?'1':'0';$('fWeightBox').style.display=tab==='p'?'block':'none';
+  prevImg();openM('mForm');
+}
+function prevImg(){const v=$('fImg').value.trim()||$('fImg').dataset.data||'';const im=$('fPrev');im.style.visibility=v?'visible':'hidden';im.src=v||''}
+function pickFile(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/webp',.8);$('fImg').value='';$('fImg').dataset.data=d;prevImg();toast('تم تجهيز الصورة ('+Math.round(d.length*.75/1024)+' ك.ب)')};im.src=r.result};
+  r.readAsDataURL(f);inp.value='';
+}
+function saveForm(){
+  const name=$('fName').value.trim(),price=parseFloat($('fPrice').value),img=$('fImg').value.trim()||$('fImg').dataset.data||'';
+  if(!name){toast('اكتب اسم المنتج');return}
+  if(isNaN(price)||price<0){toast('اكتب سعراً صحيحاً');return}
+  const arr=tab==='p'?D.productsData[cat]:D.restaurantsData[rid].menu;
+  const obj=editIdx>-1?arr[editIdx]:{id:(tab==='p'?'x':'m')+Date.now().toString(36)};
+  obj.name=name;obj.price=price;obj.image=img;
+  if(tab==='p'){obj.category=cat;if($('fWeight').value==='1')obj.isWeight=true;else delete obj.isWeight}
+  if(editIdx<0)arr.push(obj);
+  persist();closeM('mForm');render();toast(editIdx>-1?'تم تعديل المنتج ✅':'تمت الإضافة ✅');
+}
+function delItem(i){
+  const p=items()[i];if(!confirm('حذف «'+p.name+'» نهائياً؟'))return;
+  items().splice(i,1);
+  D.sections.forEach(s=>{s.items=(s.items||[]).filter(it=>(Array.isArray(it)?it[0]:it)!==p.id)});
+  persist();render();toast('تم الحذف 🗑️');
+}
+
+const outText=()=>JSON.stringify({productsData:D.productsData,restaurantsData:D.restaurantsData,sections:D.sections});
+function openExport(){$('out').value=outText();openM('mExport');dirty=false;$('dirty').style.display='none'}
+function copyOut(){const t=$('out');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('تم النسخ 📋')).catch(()=>{try{document.execCommand('copy');toast('تم النسخ 📋')}catch(e){toast('انسخ النص يدوياً')}})}
+function downloadOut(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'application/json'}));a.download='products.json';document.body.appendChild(a);a.click();a.remove()}
+function openImport(){$('inp').value='';openM('mImport')}
+function doImport(){
+  try{const o=JSON.parse($('inp').value);if(!o.productsData||!o.restaurantsData)throw 0;D={productsData:o.productsData,restaurantsData:o.restaurantsData,sections:o.sections||[]};cat=Object.keys(D.productsData)[0];rid=Object.keys(D.restaurantsData)[0];persist();closeM('mImport');render();toast('تم الاستيراد ✅')}
+  catch(e){toast('الملف غير صالح')}
+}
+function resetAll(){if(!confirm('سيتم التخلي عن كل تعديلاتك والعودة للبيانات الأصلية. متأكد؟'))return;D=JSON.parse(JSON.stringify(INITIAL));cat=Object.keys(D.productsData)[0];rid=Object.keys(D.restaurantsData)[0];persist();closeM('mImport');render();toast('تمت إعادة الضبط')}
+function openHelp(){openM('mHelp')}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+</script>
+</body>
+</html>
